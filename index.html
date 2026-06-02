@@ -55,30 +55,6 @@
         button:hover {
             background: #45a049;
         }
-
-        .progress-bar {
-            width: 100%;
-            height: 10px;
-            background: #e0e0e0;
-            border-radius: 5px;
-            margin-top: 10px;
-            overflow: hidden;
-        }
-
-        .progress-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: #4CAF50;
-            border-radius: 5px;
-            transition: width 0.3s ease;
-        }
-
-        .progress-label {
-            text-align: center;
-            margin-top: 5px;
-            font-size: 14px;
-            color: #555;
-        }
     </style>
 </head>
 <body>
@@ -96,14 +72,6 @@
         <label for="pages">Pages</label>
         <input type="number" id="pages" name="pages" min="1" required>
 
-        <label for="pagesRead">Pages Read</label>
-        <input type="number" id="pagesRead" name="pagesRead" min="0" value="0">
-
-        <div class="progress-bar">
-            <div class="progress-bar-fill" id="progressFill"></div>
-        </div>
-        <div class="progress-label" id="progressLabel">0% read</div>
-
         <label for="finishDate">Finish Date</label>
         <input type="date" id="finishDate" name="finishDate" required>
 
@@ -111,22 +79,5 @@
     </form>
 </div>
 
-<script>
-    const pagesInput = document.getElementById('pages');
-    const pagesReadInput = document.getElementById('pagesRead');
-    const progressFill = document.getElementById('progressFill');
-    const progressLabel = document.getElementById('progressLabel');
-
-    function updateProgress() {
-        const total = parseInt(pagesInput.value) || 0;
-        const read = parseInt(pagesReadInput.value) || 0;
-        const percent = total > 0 ? Math.min(Math.round((read / total) * 100), 100) : 0;
-        progressFill.style.width = percent + '%';
-        progressLabel.textContent = percent + '% read';
-    }
-
-    pagesInput.addEventListener('input', updateProgress);
-    pagesReadInput.addEventListener('input', updateProgress);
-</script>
 </body>
 </html>
